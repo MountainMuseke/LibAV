@@ -53,4 +53,6 @@ getdns_general_ub(struct ub_ctx *unbound,
     void *userarg,
     getdns_transaction_t * transaction_id, getdns_callback_t callbackfn);
 
+void priv_getdns_call_user_callback(getdns_dns_req *, struct getdns_dict *);
+
 #endif
