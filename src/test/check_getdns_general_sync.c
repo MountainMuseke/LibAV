@@ -31,7 +31,6 @@ struct extracted_response {
  *  The STANDARD_TEST_DECLARATIONS macro defines
  *  ithe standard variable definitions most tests
  *  will need.
- *
  */
 #define STANDARD_TEST_DECLARATIONS		\
   struct getdns_context *context = NULL;	\
@@ -292,7 +291,6 @@ START_TEST (getdns_general_sync_12)
   ASSERT_RC(getdns_general_sync(context, "google.com", GETDNS_RRTYPE_A, NULL, &response), 
     GETDNS_RETURN_GOOD, "Return code from getdns_general_sync()");
   EXTRACT_RESPONSE;
-  printf("DICT:\n%s\n", getdns_pretty_print_dict(response));
   assert_noerror(&ex_response);
   assert_address_in_answer(&ex_response, TRUE, FALSE);
 }
@@ -315,7 +313,6 @@ START_TEST (getdns_general_sync_13)
   ASSERT_RC(getdns_general_sync(context, "75.101.146.66", GETDNS_RRTYPE_PTR, NULL, &response), 
     GETDNS_RETURN_GOOD, "Return code from getdns_general_sync()");
   EXTRACT_RESPONSE;
-  printf("DICT:\n%s\n", getdns_pretty_print_dict(response));
   assert_noerror(&ex_response);
   assert_ptr_in_answer(&ex_response);
 }
@@ -356,9 +353,9 @@ getdns_general_sync_suite (void)
   tcase_add_test(tc_neg, getdns_general_sync_4);
   tcase_add_test(tc_neg, getdns_general_sync_5);
   suite_add_tcase(s, tc_neg);
+
   /* Positive test cases */
   TCase *tc_pos = tcase_create("Positive");
-
   tcase_add_test(tc_pos, getdns_general_sync_6);
   tcase_add_test(tc_pos, getdns_general_sync_7);
   tcase_add_test(tc_pos, getdns_general_sync_8);
