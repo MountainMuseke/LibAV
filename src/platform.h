@@ -1,6 +1,7 @@
 /**
  *
- * /brief general functions with platform-dependent implementations
+ * \file platform.h
+ * @brief general functions with platform-dependent implementations
  *
  */
 
@@ -77,5 +78,7 @@ typedef u_short sa_family_t;
 #define _getdns_poll(fdarray, nsockets, timer) poll(fdarray, nsockets, timer)
 #define _getdns_socketerror() (errno)
 #endif
+
+void _getdns_perror(const char *str);
 
 #endif
