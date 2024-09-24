@@ -63,4 +63,16 @@ getdns_display_ip_address(
 )
 { UNUSED_PARAM(bindata_of_ipv4_or_ipv6_address); return NULL; }
 
+getdns_return_t
+getdns_strerror(getdns_return_t err, char *buf, size_t buflen)
+{
+    getdns_return_t retval = GETDNS_RETURN_GOOD;
+
+    /* TODO: make this produce an actual string */
+
+    snprintf(buf, buflen, "%d", retval);
+
+    return retval;
+} /* getdns_strerror */
+
 /* getdns_core_only.c */
