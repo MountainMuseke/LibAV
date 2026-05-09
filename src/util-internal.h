@@ -28,7 +28,13 @@
  * THE SOFTWARE.
  */
 
+/*
 #include "types-internal.h"
+*/
+
+#include <ldns/ldns.h>
+#include "context.h"
+
 
 /* convert an ip address dict to a sock storage */
 getdns_return_t dict_to_sockaddr(getdns_dict* ns, struct sockaddr_storage* output);
